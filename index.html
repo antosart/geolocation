@@ -546,17 +546,20 @@
       </section>
       <section>
         <h3>
-          Preventing Precise Location Reconstruction
+          Approximate location
         </h3>
         <p>
-          The [=approximate location information source=] used by the user
-          agent should take into account that a site, by repeatedly using the
-          API, can receive multiple [=approximate positions=]. Therefore it
-          SHOULD, when returning an [=approximate position=], implement
-          measures that mitigate the risk of a refinement attack, preventing
-          the site from potentially inferring a user's [=precise position=] by
-          collecting and correlating multiple, distinct [=approximate
-          positions=].
+          Even when only returning [=approximate positions=] to a
+          site, that does not guarantee that the site cannot
+          reconstruct a higher-fidelity position. Sites might improve
+          their view of location with iterated requests to the API, or
+          by combining the approximate information received from the
+          API with other external data sources. While [=approximate
+          location information sources=] SHOULD implement measures
+          that mitigate the risk of reconstructing a more precise
+          position, the error added via coarsening is not necessarily
+          a reflection of what the site ultimately learns about the
+          user's physical location.
         </p>
         <p class="note">
           The chosen accuracy is per request. A user agent that internally
